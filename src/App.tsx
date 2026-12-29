@@ -15,8 +15,10 @@ import {
 } from './data/clinic';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+const HERO_LABELS = ['Reception', 'Operatory', 'Diagnostics', 'Lounge'] as const;
 
 export function App() {
+  const [heroSlideIdx, setHeroSlideIdx] = useState<number>(0);
   const [selectedTreatmentId, setSelectedTreatmentId] = useState<string>('cleaning');
   const [activeLetterIndex, setActiveLetterIndex] = useState<number>(0);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
@@ -47,132 +49,199 @@ export function App() {
         className="scroll-progress"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
-      {/* Top Navigation aligned to the 42% Editorial Axis */}
-      <header className="w-full px-5 pt-6 pb-5 md:px-10">
-        <nav
-          aria-label="Primary navigation"
-          className="mx-auto grid max-w-[1360px] grid-cols-2 items-center gap-4 lg:grid-cols-[42%_1fr]"
-        >
-          <a
-            href="#top"
-            className="whitespace-nowrap text-[15px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[length:var(--step-body)]"
+
+      {/* SOVEREIGN 100svh DEEP EMERALD & MARBLE ARCHITECTURAL FLAGSHIP HERO */}
+      <section
+        id="top"
+        aria-label="Emerald Dental Care hero"
+        className="flex min-h-[100svh] w-full flex-col bg-[var(--emerald-dark)] text-white"
+      >
+        {/* Top Navigation Bar */}
+        <header className="w-full px-5 pt-5 pb-4 md:px-10 lg:px-12">
+          <nav
+            aria-label="Primary navigation"
+            className="mx-auto flex max-w-[1440px] items-center justify-between gap-4"
           >
-            EMERALD DENTAL CARE
-          </a>
-
-          <div className="flex items-center justify-end gap-5 lg:justify-between">
-            <div className="hidden items-center gap-7 md:flex">
-              <a href="#treatments" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
-                Treatments
-              </a>
-              <a href="#doctors" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
-                Doctors
-              </a>
-              <a href="#book" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
-                Fees & Booking
-              </a>
-              <a href="#visit" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
-                Location
-              </a>
-            </div>
-
             <a
-              href="#book"
-              className="btn-emerald inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap bg-[var(--accent)] px-3.5 text-[14px] font-semibold text-white sm:px-4 sm:text-[length:var(--step-small)]"
+              href="#top"
+              className="whitespace-nowrap text-[15px] font-bold tracking-[-0.03em] text-white sm:text-[length:var(--step-body)]"
             >
-              <Icons8Icon name="calendar" color="ffffff" size={15} />
-              <span className="hidden sm:inline">Book appointment</span>
-              <span className="sm:hidden">Book visit</span>
+              EMERALD DENTAL CARE
             </a>
-          </div>
-        </nav>
-      </header>
 
-      <main id="top">
-        {/* HERO — Printed Annual Masthead Mosaic + 42% Editorial Axis Statement */}
-        <section aria-label="Emerald Dental Care overview" className="w-full px-5 pb-20 md:px-10 md:pb-28">
-          <div className="mx-auto max-w-[1360px]">
-            {/* Gutterless 4-cell clinic photograph masthead */}
-            <div className="grid grid-cols-2 gap-0 overflow-hidden bg-[var(--emerald-dark)] md:grid-cols-4">
-              {HERO_MOSAIC.map((cell, index) => (
-                <div
+            <div className="flex items-center gap-4 lg:gap-8">
+              <div className="hidden items-center gap-5 lg:flex lg:gap-7">
+                <a href="#treatments" className="nav-link text-[length:var(--step-small)] font-medium text-[#d4eee6] hover:text-white">
+                  Treatments
+                </a>
+                <a href="#doctors" className="nav-link text-[length:var(--step-small)] font-medium text-[#d4eee6] hover:text-white">
+                  Doctors
+                </a>
+                <a href="#book" className="nav-link text-[length:var(--step-small)] font-medium text-[#d4eee6] hover:text-white">
+                  Fees &amp; Booking
+                </a>
+                <a href="#visit" className="nav-link text-[length:var(--step-small)] font-medium text-[#d4eee6] hover:text-white">
+                  Location
+                </a>
+              </div>
+
+              <a
+                href="#book"
+                className="btn-emerald inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap bg-[var(--accent)] px-3.5 text-[14px] font-semibold text-white sm:px-4 sm:text-[length:var(--step-small)]"
+              >
+                <Icons8Icon name="calendar" color="ffffff" size={15} />
+                <span className="hidden sm:inline">Book appointment</span>
+                <span className="sm:hidden">Book visit</span>
+              </a>
+            </div>
+          </nav>
+        </header>
+
+        {/* Full-Viewport Asymmetric 12-Col Clinical Split */}
+        <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12">
+          {/* Left Editorial Authority Panel */}
+          <div className="flex flex-col justify-between px-5 pt-2 pb-7 md:px-10 lg:col-span-5 lg:py-12 lg:pl-12 lg:pr-10">
+            {/* Mobile Compact Lobby Stage right above headline (keeps CTAs cleanly above the fold on 390x844) */}
+            <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden bg-[var(--emerald-panel)] lg:hidden">
+              {HERO_MOSAIC.map((cell, idx) => (
+                <img
                   key={cell.image}
-                  className="aspect-[4/3] overflow-hidden md:aspect-[4/3.6]"
-                >
-                  <img
-                    src={cell.image}
-                    alt={cell.alt}
-                    width={1600}
-                    height={1200}
-                    className={`h-full w-full object-cover ${index === 0 ? 'clinic-drift' : ''}`}
-                  />
-                </div>
+                  src={cell.image}
+                  alt={cell.alt}
+                  width={1600}
+                  height={1200}
+                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+                  style={{ opacity: idx === heroSlideIdx ? 1 : 0 }}
+                />
               ))}
+              <div className="absolute right-2 bottom-2 flex flex-wrap gap-1 bg-[var(--emerald-dark)]/88 p-1">
+                {HERO_LABELS.map((label, idx) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setHeroSlideIdx(idx)}
+                    aria-pressed={idx === heroSlideIdx}
+                    className={`cursor-pointer px-2 py-1 text-[13px] font-semibold ${
+                      idx === heroSlideIdx
+                        ? 'bg-[var(--accent)] text-white'
+                        : 'text-[#d4eee6]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Statement on the fixed 42% Axis */}
-            <div className="mt-10 grid grid-cols-1 items-end gap-8 md:mt-14 lg:grid-cols-[42%_1fr]">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
-                className="max-w-[36ch] space-y-3 text-[length:var(--step-body)] text-[var(--ink)]"
+            <div className="lg:my-auto">
+              <h1
+                aria-label="Emerald Dental Care"
+                className="text-[clamp(2.35rem,4.9vw,4.65rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-white"
               >
-                <p>
-                  Hulhumalé Phase 1 multi-specialty dental clinic open every evening until 23:00, accepting Aasandha and major insurance.
-                </p>
-                <p className="text-[length:var(--step-small)] font-medium text-[var(--muted)] tabular-nums">
-                  {CLINIC_INFO.hoursWeekday} · {CLINIC_INFO.hoursFriday}
-                </p>
+                <BlurText
+                  text="Emerald Dental Care"
+                  animateBy="words"
+                  direction="bottom"
+                  delay={65}
+                  trigger="load"
+                  className="inline-flex flex-wrap"
+                />
+              </h1>
+
+              <motion.p
+                initial={{ opacity: 0.92, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
+                className="mt-4 max-w-[42ch] text-[length:var(--step-lead)] leading-[1.35] text-[#e4f5ef] lg:mt-6"
+              >
+                Seven Ministry of Health licensed dentists and an oral surgeon in Hulhumalé Phase 1
+                delivering calm cosmetic, orthodontic, and family care.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0.92, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.18, ease: EASE }}
+                className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-8"
+              >
+                <a
+                  href="#book"
+                  className="btn-emerald inline-flex h-13 w-full items-center justify-center gap-2.5 bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-semibold text-white sm:w-auto"
+                >
+                  <Icons8Icon name="tooth" color="ffffff" size={18} />
+                  Estimate fees &amp; book
+                  <ArrowDownRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={`tel:${CLINIC_INFO.phonePrimary.replace(/[^+\d]/g, '')}`}
+                  className="inline-flex h-13 w-full items-center justify-center gap-2 bg-[var(--bg)] px-5 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface)] tabular-nums sm:w-auto"
+                >
+                  <Icons8Icon name="phone" color="007d5f" size={16} />
+                  {CLINIC_INFO.phonePrimary}
+                </a>
               </motion.div>
+            </div>
 
+            {/* Bottom Clinical Trust Strip */}
+            <div className="mt-6 grid grid-cols-3 gap-3 bg-[var(--emerald-panel)] p-4 tabular-nums lg:mt-10 lg:p-5">
               <div>
-                <h1 className="text-[length:var(--step-display)] font-semibold tracking-[-0.04em] text-[var(--ink)]">
-                  <BlurText
-                    text="Emerald Dental Care"
-                    animateBy="words"
-                    direction="bottom"
-                    delay={70}
-                    trigger="load"
-                    className="inline-flex flex-wrap"
-                  />
-                </h1>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
-                  className="mt-6 max-w-[46ch] text-[length:var(--step-lead)] leading-[1.35] text-[var(--ink)]"
-                >
-                  Seven Ministry of Health licensed dentists and an oral surgeon, delivering gentle cosmetic, orthodontic, and family care near Rehendhi School.
-                </motion.p>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
-                  className="mt-8 flex flex-wrap items-center gap-4"
-                >
-                  <a
-                    href="#book"
-                    className="btn-emerald inline-flex h-13 items-center gap-2.5 bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-semibold text-white"
-                  >
-                    <Icons8Icon name="tooth" color="ffffff" size={18} />
-                    Estimate fees & book
-                    <ArrowDownRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={`tel:${CLINIC_INFO.phonePrimary.replace(/[^+\d]/g, '')}`}
-                    className="inline-flex h-13 items-center gap-2 bg-[var(--surface)] px-5 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-alt)] tabular-nums"
-                  >
-                    <Icons8Icon name="phone" color="007d5f" size={16} />
-                    {CLINIC_INFO.phonePrimary}
-                  </a>
-                </motion.div>
+                <span className="block text-sm text-[#b9f3e2]">Open Daily</span>
+                <span className="mt-1 block text-sm font-semibold text-white sm:text-base">Till 23:00</span>
+              </div>
+              <div>
+                <span className="block text-sm text-[#b9f3e2]">Coverage</span>
+                <span className="mt-1 block text-sm font-semibold text-white sm:text-base">Aasandha</span>
+              </div>
+              <div>
+                <span className="block text-sm text-[#b9f3e2]">Specialists</span>
+                <span className="mt-1 block text-sm font-semibold text-white sm:text-base">7 Licensed</span>
               </div>
             </div>
           </div>
-        </section>
+
+          {/* Right Full-Height Architectural Clinic Photography Stage (Desktop) */}
+          <div className="relative hidden overflow-hidden bg-[var(--emerald-panel)] lg:col-span-7 lg:block">
+            {HERO_MOSAIC.map((cell, idx) => (
+              <img
+                key={cell.image}
+                src={cell.image}
+                alt={cell.alt}
+                width={1600}
+                height={1200}
+                className={`clinic-drift absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                  idx === 0 ? 'object-left' : 'object-center'
+                }`}
+                style={{ opacity: idx === heroSlideIdx ? 1 : 0 }}
+              />
+            ))}
+
+            {/* Floating Clinical View Selector */}
+            <div
+              className="absolute right-6 bottom-6 z-10 flex items-center gap-1.5 bg-[var(--emerald-dark)]/88 p-2"
+              role="group"
+              aria-label="Inspect clinic interior"
+            >
+              {HERO_LABELS.map((label, idx) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setHeroSlideIdx(idx)}
+                  aria-pressed={idx === heroSlideIdx}
+                  className={`cursor-pointer px-3.5 py-2 text-sm font-semibold transition-colors ${
+                    idx === heroSlideIdx
+                      ? 'bg-[var(--accent)] text-white'
+                      : 'text-[#d4eee6] hover:bg-[var(--emerald-panel)] hover:text-white'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main>
 
         {/* SECTION 1: FEATURES — Comparison Set as Text (Treatments & Published Fees on 42% Axis) */}
         <section
