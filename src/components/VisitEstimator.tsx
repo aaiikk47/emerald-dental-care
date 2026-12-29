@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CalendarCheck2, Clock } from 'lucide-react';
+import { Icons8Icon } from './Icons8Icon';
 import { CLINIC_DOCTORS, CLINIC_INFO, TREATMENTS } from '../data/clinic';
 
 type CoverageKey = 'aasandha' | 'self-pay';
@@ -67,7 +67,10 @@ export function VisitEstimator({ selectedTreatmentId, onSelectTreatment }: Visit
                 : 'bg-[var(--emerald-panel)] text-[#d4eee6] hover:bg-[#134c3e]'
             }`}
           >
-            <span className="block text-[length:var(--step-body)] font-semibold">Aasandha Holder</span>
+            <span className="inline-flex items-center gap-2 text-[length:var(--step-body)] font-semibold">
+              <Icons8Icon name="shield" color="ffffff" size={18} />
+              Aasandha Holder
+            </span>
             <span className="mt-0.5 block text-[length:var(--step-small)]">Free consult · Fillings from 180 MVR</span>
           </button>
 
@@ -137,7 +140,7 @@ export function VisitEstimator({ selectedTreatmentId, onSelectTreatment }: Visit
           {/* Preferred Time Window */}
           <div className="mt-8">
             <p className="flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-[var(--ink)]">
-              <Clock className="h-4 w-4 text-[var(--accent)]" />
+              <Icons8Icon name="clock" color="007d5f" size={16} />
               Preferred appointment window
             </p>
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -176,7 +179,7 @@ export function VisitEstimator({ selectedTreatmentId, onSelectTreatment }: Visit
               htmlFor="doctor-select"
               className="flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-[var(--ink)]"
             >
-              <CalendarCheck2 className="h-4 w-4 text-[var(--accent)]" />
+              <Icons8Icon name="calendar" color="007d5f" size={16} />
               Preferred practitioner
             </label>
             <select
@@ -200,18 +203,22 @@ export function VisitEstimator({ selectedTreatmentId, onSelectTreatment }: Visit
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
-            className="btn-emerald flex h-14 w-full items-center justify-center bg-[var(--accent)] px-5 text-[length:var(--step-body)] font-semibold text-white"
+            className="btn-emerald flex h-14 w-full items-center justify-center gap-2 bg-[var(--accent)] px-5 text-[length:var(--step-body)] font-semibold text-white"
           >
+            <Icons8Icon name="whatsapp" color="ffffff" size={18} />
             Request slot on WhatsApp (+960 938-0007)
           </a>
           <a
             href={mailtoHref}
-            className="flex h-12 w-full items-center justify-center bg-[var(--ink)] px-5 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#143d32]"
+            className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--ink)] px-5 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#143d32]"
           >
+            <Icons8Icon name="mail" color="ffffff" size={16} />
             Email reception ({CLINIC_INFO.email})
           </a>
           <p className="text-[length:var(--step-small)] text-[var(--muted)]">
-            No online prepayment needed. Bring your Maldivian ID card for Aasandha verification at reception.
+            {coverage === 'aasandha'
+              ? 'No online prepayment needed. Bring your Maldivian ID card for Aasandha verification at reception.'
+              : 'No online prepayment needed. Card, NFC, cash, and major private dental insurance accepted at reception.'}
           </p>
         </div>
       </div>

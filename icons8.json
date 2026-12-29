@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "forma-light",
+    "sizes": [16, 18, 20, 24],
+    "color": "currentColor",
+    "items": {
+      "tooth": { "id": "ttRZ8J14OXln", "commonName": "tooth" },
+      "calendar": { "id": "4sb8MbMbBFch", "commonName": "calendar" },
+      "clock": { "id": "657YH2VNSu3P", "commonName": "clock" },
+      "phone": { "id": "LiR4CxU95WHN", "commonName": "phone" },
+      "shield": { "id": "oBoTCLqp6f98", "commonName": "shield" },
+      "whatsapp": { "id": "NbFzPWly011B", "commonName": "whatsapp" },
+      "mail": { "id": "KfHilSxIOXzx", "commonName": "secured-letter" }
+    }
+  },
+  "tokens": {
+    "iconColor": "--ink",
+    "accent": "--accent"
+  }
+}

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDownRight, ArrowRight, Phone } from 'lucide-react';
+import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import BlurText from './components/BlurText/BlurText';
+import { Icons8Icon } from './components/Icons8Icon';
 import { VisitEstimator } from './components/VisitEstimator';
 import {
   CLINIC_DOCTORS,
@@ -13,11 +14,23 @@ import {
   TREATMENTS,
 } from './data/clinic';
 
-const EASE = [0.23, 1, 0.32, 1] as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function App() {
   const [selectedTreatmentId, setSelectedTreatmentId] = useState<string>('cleaning');
   const [activeLetterIndex, setActiveLetterIndex] = useState<number>(0);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const vh = window.innerHeight || 900;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleSelectTreatment = (id: string) => {
     setSelectedTreatmentId(id);
@@ -29,6 +42,11 @@ export function App() {
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div
+        aria-hidden="true"
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       {/* Top Navigation aligned to the 42% Editorial Axis */}
       <header className="w-full px-5 pt-6 pb-5 md:px-10">
         <nav
@@ -37,7 +55,7 @@ export function App() {
         >
           <a
             href="#top"
-            className="text-[length:var(--step-body)] font-bold tracking-[-0.03em] text-[var(--ink)]"
+            className="whitespace-nowrap text-[15px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[length:var(--step-body)]"
           >
             EMERALD DENTAL CARE
           </a>
@@ -60,9 +78,11 @@ export function App() {
 
             <a
               href="#book"
-              className="btn-emerald inline-flex h-10 items-center bg-[var(--accent)] px-4 text-[length:var(--step-small)] font-semibold text-white"
+              className="btn-emerald inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap bg-[var(--accent)] px-3.5 text-[14px] font-semibold text-white sm:px-4 sm:text-[length:var(--step-small)]"
             >
-              Book appointment
+              <Icons8Icon name="calendar" color="ffffff" size={15} />
+              <span className="hidden sm:inline">Book appointment</span>
+              <span className="sm:hidden">Book visit</span>
             </a>
           </div>
         </nav>
@@ -137,6 +157,7 @@ export function App() {
                     href="#book"
                     className="btn-emerald inline-flex h-13 items-center gap-2.5 bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-semibold text-white"
                   >
+                    <Icons8Icon name="tooth" color="ffffff" size={18} />
                     Estimate fees & book
                     <ArrowDownRight className="h-4 w-4" />
                   </a>
@@ -144,7 +165,7 @@ export function App() {
                     href={`tel:${CLINIC_INFO.phonePrimary.replace(/[^+\d]/g, '')}`}
                     className="inline-flex h-13 items-center gap-2 bg-[var(--surface)] px-5 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-alt)] tabular-nums"
                   >
-                    <Phone className="h-4 w-4 text-[var(--accent)]" />
+                    <Icons8Icon name="phone" color="007d5f" size={16} />
                     {CLINIC_INFO.phonePrimary}
                   </a>
                 </motion.div>
@@ -173,9 +194,9 @@ export function App() {
               <div>
                 <motion.h2
                   id="treatments-heading"
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0.92, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.5, ease: EASE }}
                   className="text-[length:var(--step-head)] font-semibold tracking-[-0.04em] text-[var(--ink)]"
                 >
@@ -186,9 +207,9 @@ export function App() {
                   {TREATMENTS.map((item, idx) => (
                     <motion.article
                       key={item.id}
-                      initial={{ opacity: 0, y: 14 }}
+                      initial={{ opacity: 0.92, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
+                      viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.45, delay: idx * 0.03, ease: EASE }}
                       className="flex flex-col justify-between bg-[var(--bg)] p-6"
                     >
@@ -266,9 +287,9 @@ export function App() {
                   </motion.div>
 
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.98 }}
+                    initial={{ opacity: 0.92, scale: 0.985 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.55, ease: EASE }}
                     className={`aspect-[16/10] overflow-hidden bg-[var(--surface)] ${
                       index % 2 === 1 ? 'lg:order-1' : ''
@@ -490,13 +511,15 @@ export function App() {
                   rel="noreferrer"
                   className="btn-emerald inline-flex h-13 items-center gap-2 bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-semibold text-white"
                 >
+                  <Icons8Icon name="whatsapp" color="ffffff" size={18} />
                   WhatsApp reception
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${CLINIC_INFO.email}`}
-                  className="inline-flex h-13 items-center bg-[var(--ink)] px-6 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#143d32]"
+                  className="inline-flex h-13 items-center gap-2 bg-[var(--ink)] px-6 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#143d32]"
                 >
+                  <Icons8Icon name="mail" color="ffffff" size={16} />
                   {CLINIC_INFO.email}
                 </a>
               </div>
@@ -530,7 +553,7 @@ export function App() {
                   width={1205}
                   height={1600}
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             </div>
@@ -555,7 +578,10 @@ export function App() {
               <p className="font-semibold text-white">Clinic registration</p>
               <p>{CLINIC_INFO.ownerEntity}</p>
               <p className="tabular-nums">
-                HEMS Reg. {CLINIC_INFO.hemsReg} · License {CLINIC_INFO.hemsLicense}
+                HEMS Reg. {CLINIC_INFO.hemsReg} · License {CLINIC_INFO.hemsLicense} ·{' '}
+                <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-white">
+                  Icons by Icons8
+                </a>
               </p>
             </div>
 
@@ -565,19 +591,22 @@ export function App() {
                 href={`https://wa.me/${CLINIC_INFO.whatsappDigits}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#b9f3e2] hover:text-white"
+                className="inline-flex items-center gap-1.5 text-[#b9f3e2] hover:text-white"
               >
+                <Icons8Icon name="whatsapp" color="b9f3e2" size={15} />
                 WhatsApp {CLINIC_INFO.phonePrimary}
               </a>
-              <a href={`mailto:${CLINIC_INFO.email}`} className="text-[#b9f3e2] hover:text-white">
+              <a href={`mailto:${CLINIC_INFO.email}`} className="inline-flex items-center gap-1.5 text-[#b9f3e2] hover:text-white">
+                <Icons8Icon name="mail" color="b9f3e2" size={15} />
                 {CLINIC_INFO.email}
               </a>
               <a
                 href={CLINIC_INFO.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#b9f3e2] hover:text-white"
+                className="inline-flex items-center gap-1.5 text-[#b9f3e2] hover:text-white"
               >
+                <Icons8Icon name="tooth" color="b9f3e2" size={15} />
                 Instagram {CLINIC_INFO.instagramHandle}
               </a>
             </div>

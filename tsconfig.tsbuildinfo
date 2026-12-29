@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/visitestimator.tsx","./src/components/blurtext/blurtext.tsx","./src/data/clinic.ts"],"version":"5.8.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/icons8icon.tsx","./src/components/visitestimator.tsx","./src/components/blurtext/blurtext.tsx","./src/data/clinic.ts"],"version":"5.8.3"}
