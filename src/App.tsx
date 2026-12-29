@@ -1,0 +1,598 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowDownRight, ArrowRight, Phone } from 'lucide-react';
+import BlurText from './components/BlurText/BlurText';
+import { VisitEstimator } from './components/VisitEstimator';
+import {
+  CLINIC_DOCTORS,
+  CLINIC_FAQS,
+  CLINIC_INFO,
+  CLINIC_SPACES,
+  HERO_MOSAIC,
+  PATIENT_LETTERS,
+  TREATMENTS,
+} from './data/clinic';
+
+const EASE = [0.23, 1, 0.32, 1] as const;
+
+export function App() {
+  const [selectedTreatmentId, setSelectedTreatmentId] = useState<string>('cleaning');
+  const [activeLetterIndex, setActiveLetterIndex] = useState<number>(0);
+
+  const handleSelectTreatment = (id: string) => {
+    setSelectedTreatmentId(id);
+    const el = document.getElementById('book');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const activeLetter = PATIENT_LETTERS[activeLetterIndex];
+
+  return (
+    <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      {/* Top Navigation aligned to the 42% Editorial Axis */}
+      <header className="w-full px-5 pt-6 pb-5 md:px-10">
+        <nav
+          aria-label="Primary navigation"
+          className="mx-auto grid max-w-[1360px] grid-cols-2 items-center gap-4 lg:grid-cols-[42%_1fr]"
+        >
+          <a
+            href="#top"
+            className="text-[length:var(--step-body)] font-bold tracking-[-0.03em] text-[var(--ink)]"
+          >
+            EMERALD DENTAL CARE
+          </a>
+
+          <div className="flex items-center justify-end gap-5 lg:justify-between">
+            <div className="hidden items-center gap-7 md:flex">
+              <a href="#treatments" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
+                Treatments
+              </a>
+              <a href="#doctors" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
+                Doctors
+              </a>
+              <a href="#book" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
+                Fees & Booking
+              </a>
+              <a href="#visit" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
+                Location
+              </a>
+            </div>
+
+            <a
+              href="#book"
+              className="btn-emerald inline-flex h-10 items-center bg-[var(--accent)] px-4 text-[length:var(--step-small)] font-semibold text-white"
+            >
+              Book appointment
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main id="top">
+        {/* HERO — Printed Annual Masthead Mosaic + 42% Editorial Axis Statement */}
+        <section aria-label="Emerald Dental Care overview" className="w-full px-5 pb-20 md:px-10 md:pb-28">
+          <div className="mx-auto max-w-[1360px]">
+            {/* Gutterless 4-cell clinic photograph masthead */}
+            <div className="grid grid-cols-2 gap-0 overflow-hidden bg-[var(--emerald-dark)] md:grid-cols-4">
+              {HERO_MOSAIC.map((cell, index) => (
+                <div
+                  key={cell.image}
+                  className="aspect-[4/3] overflow-hidden md:aspect-[4/3.6]"
+                >
+                  <img
+                    src={cell.image}
+                    alt={cell.alt}
+                    width={1600}
+                    height={1200}
+                    className={`h-full w-full object-cover ${index === 0 ? 'clinic-drift' : ''}`}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Statement on the fixed 42% Axis */}
+            <div className="mt-10 grid grid-cols-1 items-end gap-8 md:mt-14 lg:grid-cols-[42%_1fr]">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
+                className="max-w-[36ch] space-y-3 text-[length:var(--step-body)] text-[var(--ink)]"
+              >
+                <p>
+                  Hulhumalé Phase 1 multi-specialty dental clinic open every evening until 23:00, accepting Aasandha and major insurance.
+                </p>
+                <p className="text-[length:var(--step-small)] font-medium text-[var(--muted)] tabular-nums">
+                  {CLINIC_INFO.hoursWeekday} · {CLINIC_INFO.hoursFriday}
+                </p>
+              </motion.div>
+
+              <div>
+                <h1 className="text-[length:var(--step-display)] font-semibold tracking-[-0.04em] text-[var(--ink)]">
+                  <BlurText
+                    text="Emerald Dental Care"
+                    animateBy="words"
+                    direction="bottom"
+                    delay={70}
+                    trigger="load"
+                    className="inline-flex flex-wrap"
+                  />
+                </h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
+                  className="mt-6 max-w-[46ch] text-[length:var(--step-lead)] leading-[1.35] text-[var(--ink)]"
+                >
+                  Seven Ministry of Health licensed dentists and an oral surgeon, delivering gentle cosmetic, orthodontic, and family care near Rehendhi School.
+                </motion.p>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
+                  className="mt-8 flex flex-wrap items-center gap-4"
+                >
+                  <a
+                    href="#book"
+                    className="btn-emerald inline-flex h-13 items-center gap-2.5 bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-semibold text-white"
+                  >
+                    Estimate fees & book
+                    <ArrowDownRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={`tel:${CLINIC_INFO.phonePrimary.replace(/[^+\d]/g, '')}`}
+                    className="inline-flex h-13 items-center gap-2 bg-[var(--surface)] px-5 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-alt)] tabular-nums"
+                  >
+                    <Phone className="h-4 w-4 text-[var(--accent)]" />
+                    {CLINIC_INFO.phonePrimary}
+                  </a>
+                </motion.div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 1: FEATURES — Comparison Set as Text (Treatments & Published Fees on 42% Axis) */}
+        <section
+          id="treatments"
+          aria-labelledby="treatments-heading"
+          className="w-full bg-[var(--surface)] px-5 py-20 md:px-10 md:py-32"
+        >
+          <div className="mx-auto max-w-[1360px]">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[42%_1fr]">
+              <div className="space-y-4">
+                <p className="max-w-[34ch] text-[length:var(--step-body)] text-[var(--ink)]">
+                  Every common treatment listed clearly with published MVR pricing and Aasandha eligibility before you sit in the chair.
+                </p>
+                <p className="text-[length:var(--step-small)] font-medium text-[var(--muted)] tabular-nums">
+                  Google Maps 4.4/5 (37 reviews) · Ministry of Health Reg. {CLINIC_INFO.hemsReg}
+                </p>
+              </div>
+
+              <div>
+                <motion.h2
+                  id="treatments-heading"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                  className="text-[length:var(--step-head)] font-semibold tracking-[-0.04em] text-[var(--ink)]"
+                >
+                  Clinical scope & fees
+                </motion.h2>
+
+                <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
+                  {TREATMENTS.map((item, idx) => (
+                    <motion.article
+                      key={item.id}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 0.45, delay: idx * 0.03, ease: EASE }}
+                      className="flex flex-col justify-between bg-[var(--bg)] p-6"
+                    >
+                      <div>
+                        <h3 className="text-[length:var(--step-lead)] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--ink)]">
+                          {item.name}
+                        </h3>
+                        <p className="mt-2.5 text-[length:var(--step-body)] text-[var(--ink)]">
+                          {item.summary}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex items-baseline justify-between gap-3">
+                        <span className="text-[length:var(--step-small)] font-semibold text-[var(--accent)] tabular-nums">
+                          {item.aasandhaRate}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectTreatment(item.id)}
+                          className="cursor-pointer text-[length:var(--step-small)] font-semibold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent)]"
+                        >
+                          Select visit
+                        </button>
+                      </div>
+                    </motion.article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: SHOWCASE — Square Plate, Spare Text (Inside Emerald Dental Care) */}
+        <section
+          id="clinic"
+          aria-labelledby="clinic-heading"
+          className="w-full bg-[var(--bg)] px-5 py-20 md:px-10 md:py-32"
+        >
+          <div className="mx-auto max-w-[1360px]">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[42%_1fr]">
+              <p className="max-w-[34ch] text-[length:var(--step-body)] text-[var(--ink)]">
+                Designed to feel calm rather than rushed. Clean marble surfaces, sound-buffered glass operatories, and digital diagnostics on every chair.
+              </p>
+              <motion.h2
+                id="clinic-heading"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                className="text-[length:var(--step-head)] font-semibold tracking-[-0.04em] text-[var(--ink)]"
+              >
+                Inside the clinic
+              </motion.h2>
+            </div>
+
+            <div className="mt-14 space-y-16">
+              {CLINIC_SPACES.map((space, index) => (
+                <div
+                  key={space.title}
+                  className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[42%_1fr]"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className={index % 2 === 1 ? 'lg:order-2' : ''}
+                  >
+                    <h3 className="text-[length:var(--step-lead)] font-semibold tracking-[-0.025em] text-[var(--ink)]">
+                      {space.title}
+                    </h3>
+                    <p className="mt-3 max-w-[40ch] text-[length:var(--step-body)] text-[var(--ink)]">
+                      {space.caption}
+                    </p>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.55, ease: EASE }}
+                    className={`aspect-[16/10] overflow-hidden bg-[var(--surface)] ${
+                      index % 2 === 1 ? 'lg:order-1' : ''
+                    }`}
+                  >
+                    <img
+                      src={space.image}
+                      alt={space.alt}
+                      width={1600}
+                      height={1200}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </motion.div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: HOW-IT-WORKS — Lines that Step Across (Licensed Clinical Team) */}
+        <section
+          id="doctors"
+          aria-labelledby="doctors-heading"
+          className="w-full bg-[var(--emerald-dark)] px-5 py-20 text-white md:px-10 md:py-32"
+        >
+          <div className="mx-auto max-w-[1360px]">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[42%_1fr]">
+              <p className="max-w-[34ch] text-[length:var(--step-body)] text-[#d4eee6]">
+                Seven active dental practitioners registered under Ministry of Health license {CLINIC_INFO.hemsLicense}.
+              </p>
+              <motion.h2
+                id="doctors-heading"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                className="text-[length:var(--step-head)] font-semibold tracking-[-0.04em] text-white"
+              >
+                Licensed clinical team
+              </motion.h2>
+            </div>
+
+            <div className="mt-14 space-y-4">
+              {CLINIC_DOCTORS.map((doc, index) => (
+                <motion.div
+                  key={doc.name}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: index * 0.04, ease: EASE }}
+                  className="grid grid-cols-1 items-baseline gap-4 bg-[var(--emerald-panel)] p-6 md:grid-cols-[42%_1fr]"
+                >
+                  <div>
+                    <h3 className="text-[length:var(--step-lead)] font-semibold leading-[1.15] text-white">
+                      {doc.name}
+                    </h3>
+                    <p className="mt-1 text-[length:var(--step-small)] font-medium text-[#b9f3e2] tabular-nums">
+                      {doc.role} · {doc.license}
+                    </p>
+                  </div>
+                  <p className="text-[length:var(--step-body)] text-white">{doc.focus}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4: PRICING — Two Plans, Two Fields (Interactive Visit & Aasandha Estimator) */}
+        <section
+          id="book"
+          aria-labelledby="book-heading"
+          className="w-full bg-[var(--bg)] px-5 py-20 md:px-10 md:py-32"
+        >
+          <div className="mx-auto max-w-[1360px]">
+            <VisitEstimator
+              selectedTreatmentId={selectedTreatmentId}
+              onSelectTreatment={setSelectedTreatmentId}
+            />
+          </div>
+        </section>
+
+        {/* SECTION 5: TESTIMONIAL — One Long Letter */}
+        <section
+          id="reviews"
+          aria-labelledby="reviews-heading"
+          className="w-full bg-[var(--surface)] px-5 py-20 md:px-10 md:py-32"
+        >
+          <div className="mx-auto max-w-[1360px]">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[42%_1fr]">
+              <div className="space-y-4">
+                <h2
+                  id="reviews-heading"
+                  className="text-[length:var(--step-head)] font-semibold tracking-[-0.04em] text-[var(--ink)]"
+                >
+                  Patient voices
+                </h2>
+                <p className="max-w-[34ch] text-[length:var(--step-body)] text-[var(--ink)] tabular-nums">
+                  4.4 out of 5 across 37 Google Maps reviews and 86% recommended on Facebook.
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {PATIENT_LETTERS.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActiveLetterIndex(idx)}
+                      aria-pressed={activeLetterIndex === idx}
+                      className={`cursor-pointer px-4 py-2 text-[length:var(--step-small)] font-semibold ${
+                        activeLetterIndex === idx
+                          ? 'bg-[var(--accent)] text-white'
+                          : 'bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface-alt)]'
+                      }`}
+                    >
+                      {item.author}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <motion.blockquote
+                key={activeLetter.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: EASE }}
+                className="bg-[var(--bg)] p-7 sm:p-10"
+              >
+                <p className="text-[length:var(--step-lead)] leading-[1.45] text-[var(--ink)]">
+                  “{activeLetter.quote}”
+                </p>
+                <footer className="mt-6 text-[length:var(--step-small)] font-semibold text-[var(--accent)]">
+                  {activeLetter.author} · {activeLetter.treatment}
+                </footer>
+              </motion.blockquote>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 6: FAQ — A Band per Question */}
+        <section
+          id="faq"
+          aria-labelledby="faq-heading"
+          className="w-full bg-[var(--bg)] pt-20 pb-10 md:pt-28"
+        >
+          <div className="mx-auto max-w-[1360px] px-5 pb-10 md:px-10">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[42%_1fr]">
+              <p className="max-w-[34ch] text-[length:var(--step-body)] text-[var(--ink)]">
+                Answers on Aasandha coverage, evening clinic hours, tourist emergencies, and access.
+              </p>
+              <h2
+                id="faq-heading"
+                className="text-[length:var(--step-head)] font-semibold tracking-[-0.04em] text-[var(--ink)]"
+              >
+                Before your visit
+              </h2>
+            </div>
+          </div>
+
+          <div>
+            {CLINIC_FAQS.map((item, idx) => (
+              <div
+                key={item.question}
+                className={idx % 2 === 0 ? 'bg-[var(--surface)]' : 'bg-[var(--bg)]'}
+              >
+                <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-4 px-5 py-8 md:px-10 lg:grid-cols-[42%_1fr] lg:gap-8">
+                  <h3 className="text-[length:var(--step-body)] font-semibold leading-[1.3] text-[var(--ink)]">
+                    {item.question}
+                  </h3>
+                  <p className="max-w-[58ch] text-[length:var(--step-body)] text-[var(--ink)]">
+                    {item.answer}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 7: CONTACT — Sentence, Portrait, Two Links */}
+        <section
+          id="visit"
+          aria-labelledby="visit-heading"
+          className="w-full bg-[var(--bg)] px-5 py-20 md:px-10 md:py-28"
+        >
+          <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-10 lg:grid-cols-[42%_1fr]">
+            <div>
+              <h2
+                id="visit-heading"
+                className="text-[length:var(--step-head)] font-semibold tracking-[-0.04em] text-[var(--ink)]"
+              >
+                Find us in Hulhumalé
+              </h2>
+              <p className="mt-5 max-w-[38ch] text-[length:var(--step-body)] text-[var(--ink)]">
+                {CLINIC_INFO.addressLine1}, {CLINIC_INFO.addressLine2}. {CLINIC_INFO.landmark}.
+              </p>
+
+              <dl className="mt-6 space-y-2 text-[length:var(--step-small)] tabular-nums">
+                <div className="flex justify-between gap-4 bg-[var(--surface)] px-4 py-2.5">
+                  <dt className="font-medium text-[var(--muted)]">Saturday to Thursday</dt>
+                  <dd className="font-semibold text-[var(--ink)]">09:00 to 23:00</dd>
+                </div>
+                <div className="flex justify-between gap-4 bg-[var(--surface)] px-4 py-2.5">
+                  <dt className="font-medium text-[var(--muted)]">Friday</dt>
+                  <dd className="font-semibold text-[var(--ink)]">15:00 to 23:00</dd>
+                </div>
+                <div className="flex justify-between gap-4 bg-[var(--surface)] px-4 py-2.5">
+                  <dt className="font-medium text-[var(--muted)]">Direct clinic lines</dt>
+                  <dd className="font-semibold text-[var(--ink)]">
+                    {CLINIC_INFO.phonePrimary} / {CLINIC_INFO.phoneSecondary}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href={`https://wa.me/${CLINIC_INFO.whatsappDigits}?text=${encodeURIComponent(
+                    'Hello Emerald Dental Care, I would like to book an appointment in Hulhumalé Phase 1.'
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-emerald inline-flex h-13 items-center gap-2 bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-semibold text-white"
+                >
+                  WhatsApp reception
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={`mailto:${CLINIC_INFO.email}`}
+                  className="inline-flex h-13 items-center bg-[var(--ink)] px-6 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#143d32]"
+                >
+                  {CLINIC_INFO.email}
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="aspect-[4/3] overflow-hidden bg-[var(--surface)] sm:col-span-2">
+                <img
+                  src="/images/storefront-facade-night-16ade0.jpg"
+                  alt="Emerald Dental Care illuminated storefront on Chanbeylee Magu, Hulhumalé Phase 1"
+                  width={1600}
+                  height={1190}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="aspect-[4/3] overflow-hidden bg-[var(--surface)]">
+                <img
+                  src="/images/reception-counter-emblem-9cf0f3.jpg"
+                  alt="Emerald Dental Care reception counter and emerald feature wall"
+                  width={1200}
+                  height={1600}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="aspect-[4/3] overflow-hidden bg-[var(--surface)]">
+                <img
+                  src="/images/emerald-feature-wall-logo-1384f2.jpg"
+                  alt="3D Emerald Dental Care brand sign on curved textured lobby wall"
+                  width={1205}
+                  height={1600}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* SECTION 8: FOOTER — Columns Above, Wordmark Below */}
+      <footer className="overflow-hidden bg-[var(--emerald-dark)] px-5 pt-20 pb-8 text-white md:px-10 md:pt-24">
+        <div className="mx-auto max-w-[1360px]">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+            <div>
+              <p className="text-[length:var(--step-body)] font-semibold text-white">
+                {CLINIC_INFO.name}
+              </p>
+              <p className="mt-2 text-[length:var(--step-small)] text-[#d4eee6]">
+                {CLINIC_INFO.slogan}. Multi-specialty family, orthodontic, and cosmetic dentistry in Hulhumalé Phase 1.
+              </p>
+            </div>
+
+            <div className="space-y-2 text-[length:var(--step-small)] text-[#d4eee6]">
+              <p className="font-semibold text-white">Clinic registration</p>
+              <p>{CLINIC_INFO.ownerEntity}</p>
+              <p className="tabular-nums">
+                HEMS Reg. {CLINIC_INFO.hemsReg} · License {CLINIC_INFO.hemsLicense}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2 text-[length:var(--step-small)]">
+              <p className="font-semibold text-white">Direct channels</p>
+              <a
+                href={`https://wa.me/${CLINIC_INFO.whatsappDigits}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#b9f3e2] hover:text-white"
+              >
+                WhatsApp {CLINIC_INFO.phonePrimary}
+              </a>
+              <a href={`mailto:${CLINIC_INFO.email}`} className="text-[#b9f3e2] hover:text-white">
+                {CLINIC_INFO.email}
+              </a>
+              <a
+                href={CLINIC_INFO.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#b9f3e2] hover:text-white"
+              >
+                Instagram {CLINIC_INFO.instagramHandle}
+              </a>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="mt-12 w-full select-none text-center text-[18.5vw] font-bold leading-[0.84] tracking-[-0.055em] text-white whitespace-nowrap"
+          >
+            EMERALD
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

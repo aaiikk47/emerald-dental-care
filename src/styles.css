@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f7f6;
+  --surface: #e5efec;
+  --surface-alt: #dce8e4;
+  --ink: #0a231d;
+  --muted: #355048;
+  --accent: #007d5f;
+  --accent-hover: #00664d;
+  --accent-ink: #ffffff;
+  --emerald-dark: #072b23;
+  --emerald-panel: #0d3b30;
+  --emerald-mint: #b9f3e2;
+
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+  --step-lead: clamp(1.25rem, 1.12rem + 0.55vw, 1.55rem);
+  --step-head: clamp(2rem, 1.45rem + 2.3vw, 3.35rem);
+  --step-display: clamp(2.5rem, 2.1rem + 3.6vw, 5rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: var(--step-body);
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+  }
+
+  button:active,
+  a:active {
+    transform: scale(0.97);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gentle-zoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.clinic-drift {
+  animation: gentle-zoom 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-emerald:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-drift {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
